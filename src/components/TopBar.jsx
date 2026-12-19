@@ -1,47 +1,116 @@
-import React from 'react';
-import { useIDE } from '../context/IDEContext';
-import { X, FileCode, FileJson, FileTerminal } from 'lucide-react';
-import clsx from 'clsx';
+import { useEffect, useState } from 'react';
+import { CloseIcon, MenuIcon } from './Icons';
 
-const TabIcon = ({ name }) => {
-    if (name.endsWith('.jsx')) return <FileCode size={14} className="text-syntax-cyan" />;
-    if (name.endsWith('.py')) return <FileCode size={14} className="text-syntax-yellow" />;
-    if (name.endsWith('.json')) return <FileJson size={14} className="text-syntax-orange" />;
-    if (name.endsWith('.sh')) return <FileTerminal size={14} className="text-syntax-green" />;
-    return <FileCode size={14} className="text-fg-secondary" />;
-}
+export function TopBar({ profile, navLinks }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
-export const TopBar = () => {
-    const { openFiles, activeFileId, openFile, closeFile, files } = useIDE();
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 36);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
-    return (
-        <div className="flex h-full overflow-x-auto no-scrollbar">
-            {openFiles.map((fileId) => {
-                const file = files.find(f => f.id === fileId);
-                if (!file) return null;
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
-                const isActive = activeFileId === fileId;
+  return (
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-200 ${
+        scrolled || menuOpen
+          ? 'bg-[#121316]/95 border-b border-[#2a2c32] backdrop-blur-sm'
+          : 'bg-gradient-to-b from-[#0d0e11]/85 to-transparent border-b border-transparent'
+      }`}
+    >
+      <nav
+        aria-label="Primary"
+        className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8"
+      >
+        <a
+          href="#home"
+          className="brand-wordmark text-base text-[#f5f5f5] hover:text-white"
+        >
+          {profile.brandMark.slice(0, 1)}
+          <span className="text-[#d90b0b]">{profile.brandMark.slice(1, 2)}</span>
+          {profile.brandMark.slice(2)}
+          <span className="text-[#d90b0b]">.</span>
+        </a>
 
-                return (
-                    <div
-                        key={fileId}
-                        onClick={() => openFile(fileId)}
-                        className={clsx(
-                            "group flex items-center min-w-[120px] max-w-[200px] border-r border-border-dark px-3 h-full cursor-pointer text-sm select-none",
-                            isActive ? "bg-[#1e1e1e] text-fg-primary border-t-2 border-t-syntax-pink" : "bg-[#2d2d2d] text-fg-secondary hover:bg-[#383838]"
-                        )}
-                    >
-                        <span className="mr-2"><TabIcon name={file.name} /></span>
-                        <span className="truncate flex-1">{file.name}</span>
-                        <button
-                            onClick={(e) => { e.stopPropagation(); closeFile(fileId); }}
-                            className={clsx("p-1 rounded-md opacity-0 group-hover:opacity-100 hover:bg-white/10", isActive && "opacity-100")}
-                        >
-                            <X size={12} />
-                        </button>
-                    </div>
-                );
-            })}
+        {/* Desktop links */}
+        <ul className="hidden items-center gap-6 md:flex">
+          {navLinks.map((link) => (
+            <li key={link.href}>
+              <a
+                href={link.href}
+                className="text-xs font-medium tracking-[0.08em] text-[#d0d3d9] transition-colors duration-200 hover:text-[#d90b0b]"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+          <li>
+            <a
+              href={profile.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-[2px] border border-[#d90b0b] px-3 py-1.5 text-xs font-medium tracking-[0.08em] text-[#f5f5f5] transition-colors duration-200 hover:bg-[#d90b0b] hover:text-white"
+            >
+              Resume
+            </a>
+          </li>
+        </ul>
+
+        {/* Mobile hamburger */}
+        <button
+          type="button"
+          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-nav"
+          onClick={() => setMenuOpen((prev) => !prev)}
+          className="inline-flex items-center justify-center rounded-[3px] p-2 text-[#f5f5f5] hover:text-[#d90b0b] md:hidden"
+        >
+          {menuOpen ? <CloseIcon className="h-5 w-5" /> : <MenuIcon className="h-5 w-5" />}
+        </button>
+      </nav>
+
+      {/* Mobile menu drawer */}
+      {menuOpen && (
+        <div
+          id="mobile-nav"
+          className="border-t border-[#2a2c32] bg-[#121316] px-4 py-4 md:hidden"
+        >
+          <ul className="flex flex-col gap-1">
+            {navLinks.map((link) => (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  onClick={() => setMenuOpen(false)}
+                  className="block rounded-[3px] px-3 py-2.5 text-sm font-medium text-[#d0d3d9] transition-colors hover:bg-[#1b1c20] hover:text-[#d90b0b]"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+            <li className="pt-2">
+              <a
+                href={profile.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMenuOpen(false)}
+                className="btn-red w-full"
+              >
+                Resume (PDF)
+              </a>
+            </li>
+          </ul>
         </div>
-    );
-};
+      )}
+    </header>
+  );
+}

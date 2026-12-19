@@ -1,493 +1,265 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
 @import "tailwindcss";
 
-/* Scroll offset for fixed navbar */
-section {
-  scroll-margin-top: 100px;
-}
-
 @theme {
-  --color-bg-dark: #0a0a0a;
-  --color-fg-primary: #ffffff;
-  --color-fg-secondary: #94a3b8;
-
-  --color-accent-cyan: #06b6d4;
-  --color-accent-purple: #a855f7;
-  --color-accent-emerald: #10b981;
-
-  --animate-float: float 6s ease-in-out infinite;
+  --font-sans: "Poppins", system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, sans-serif;
+  --color-bg: #17181b;
+  --color-bg-alt: #121316;
+  --color-surface: #1b1c20;
+  --color-border-dark: #2a2c32;
+  --color-accent: #d90b0b;
+  --color-accent-dark: #a30606;
+  --color-text-primary: #f5f5f5;
+  --color-text-secondary: #a6aab2;
 }
 
-/* Hide scrollbar utility */
-.hide-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: #17181b;
+    color: #f5f5f5;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: #17181b;
+    color: #f5f5f5;
+    overflow-x: hidden;
+  }
+
+  section,
+  footer,
+  [id] {
+    scroll-margin-top: 72px;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid #ff4a4a;
+    outline-offset: 2px;
+  }
 }
 
-.hide-scrollbar::-webkit-scrollbar {
-  display: none;
+/* Hero responsive WebP background using import.meta.env.BASE_URL vars */
+.hero-bg {
+  background-image: var(--hero-bg-desktop);
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: 62% 0%;
 }
 
-/* ============= DARK MODE (Default) ============= */
-body {
-  background: #0a0a0a;
+@media (max-width: 768px) {
+  .hero-bg {
+    background-image: var(--hero-bg-mobile);
+    background-position: 72% 0%;
+  }
+}
+
+/* Beyond-style eyebrow label with short red bar */
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #d90b0b;
+}
+
+.section-eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 28px;
+  height: 2px;
+  background-color: #d90b0b;
+}
+
+/* Primary red button: left-to-right darker fill sweep, 2px lift, soft red glow */
+.btn-red {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: #d90b0b;
   color: #ffffff;
+  border: 1px solid #d90b0b;
+  border-radius: 3px;
+  padding: 0.75rem 1.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 250ms ease, box-shadow 250ms ease, border-color 250ms ease;
 }
 
-/* Light Mode - Modern Sakura Mesh Gradient */
-html.light body {
-  background-color: #fff0f5;
-  /* Fallback: Lavender Blush */
-  background-image:
-    radial-gradient(at 0% 0%, hsla(340, 100%, 88%, 1) 0px, transparent 50%),
-    radial-gradient(at 50% 0%, hsla(350, 100%, 90%, 1) 0px, transparent 50%),
-    radial-gradient(at 100% 0%, hsla(330, 100%, 85%, 1) 0px, transparent 50%),
-    radial-gradient(at 0% 50%, hsla(345, 100%, 93%, 1) 0px, transparent 50%),
-    radial-gradient(at 100% 50%, hsla(325, 100%, 88%, 1) 0px, transparent 50%),
-    radial-gradient(at 0% 100%, hsla(355, 100%, 91%, 1) 0px, transparent 50%),
-    radial-gradient(at 100% 100%, hsla(335, 100%, 86%, 1) 0px, transparent 50%) !important;
-  background-attachment: fixed !important;
-  color: #1f2937;
-}
-
-/* Dark mode background */
-.dark-mode-bg {
-  background: radial-gradient(ellipse at top, #1a1b26, #000000, #000000);
-}
-
-/* ============= LIGHT MODE - Soft Professional Theme ============= */
-html.light {
-  /* Soft gray-lavender gradient - easy on eyes, matches dark mode aesthetic */
-  background: linear-gradient(135deg,
-      #e5e7eb 0%,
-      #d1d5db 25%,
-      #e0e7ff 50%,
-      #ddd6fe 75%,
-      #e5e7eb 100%);
-  background-size: 400% 400%;
-  animation: gradientShift 25s ease infinite;
-}
-
-html.light body {
-  background: transparent;
-  color: #e0e7ff;
-}
-
-/* Animated gradient background for light mode */
-@keyframes gradientShift {
-  0% {
-    background-position: 0% 50%;
-  }
-
-  50% {
-    background-position: 100% 50%;
-  }
-
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
-/* Light mode floating orbs - subtle and soft */
-html.light body::before {
-  content: '';
-  position: fixed;
-  top: -10%;
-  left: -10%;
-  width: 50%;
-  height: 50%;
-  background: radial-gradient(circle, rgba(139, 92, 246, 0.08) 0%, transparent 70%);
-  border-radius: 50%;
-  animation: float 10s ease-in-out infinite;
+.btn-red::before {
+  content: "";
+  position: absolute;
+  inset: 0;
   z-index: -1;
+  background-color: #9e0606;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 250ms ease;
 }
 
-html.light body::after {
-  content: '';
-  position: fixed;
-  bottom: -10%;
-  right: -10%;
-  width: 60%;
-  height: 60%;
-  background: radial-gradient(circle, rgba(99, 102, 241, 0.08) 0%, transparent 70%);
-  border-radius: 50%;
-  animation: float 12s ease-in-out infinite reverse;
-  z-index: -1;
-}
-
-/* Hide dark background in light mode */
-html.light .dark-mode-bg {
-  display: none;
-}
-
-/* Light mode glass panels - soft white with subtle tint */
-html.light .glass-panel {
-  background: rgba(255, 255, 255, 0.75) !important;
-  border: 1px solid rgba(139, 92, 246, 0.2) !important;
-  box-shadow: 0 8px 32px 0 rgba(139, 92, 246, 0.15) !important;
-  backdrop-filter: blur(20px) !important;
-  -webkit-backdrop-filter: blur(20px) !important;
-}
-
-html.light .glass-dock {
-  background: rgba(255, 255, 255, 0.85) !important;
-  border: 1px solid rgba(139, 92, 246, 0.25) !important;
-  box-shadow: 0 8px 32px 0 rgba(139, 92, 246, 0.2) !important;
-}
-
-html.light .glass-btn {
-  background: rgba(255, 255, 255, 0.6) !important;
-  border: 1px solid rgba(139, 92, 246, 0.2) !important;
-}
-
-html.light .glass-btn:hover {
-  background: rgba(255, 255, 255, 0.9) !important;
-  border-color: rgba(139, 92, 246, 0.4) !important;
-  box-shadow: 0 10px 30px rgba(139, 92, 246, 0.25) !important;
-}
-
-/* Light mode text colors - comfortable contrast */
-html.light .text-white,
-html.light h1,
-html.light h2,
-html.light h3,
-html.light h4,
-html.light h5 {
-  color: #1f2937 !important;
-  text-shadow: none;
-}
-
-/* Light mode quote and greeting visibility */
-html.light .text-gray-200 {
-  color: #374151 !important;
-}
-
-html.light .text-gray-300 {
-  color: #4b5563 !important;
-}
-
-html.light .text-gray-400 {
-  color: #6b7280 !important;
-}
-
-html.light .text-gray-500 {
-  color: #9ca3af !important;
-}
-
-html.light .text-gray-600 {
-  color: #6b7280 !important;
-}
-
-/* Keep gradient text vibrant in light mode */
-html.light .text-gradient-6 {
-  background: linear-gradient(135deg,
-      rgb(6, 182, 212),
-      rgb(168, 85, 247),
-      rgb(251, 191, 36),
-      rgb(59, 130, 246),
-      rgb(168, 85, 247),
-      rgb(16, 185, 129));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* ============= MODERN ANIMATIONS FOR ICONS ============= */
-@keyframes wiggle {
-
-  0%,
-  100% {
-    transform: rotate(0deg);
-  }
-
-  25% {
-    transform: rotate(-5deg);
-  }
-
-  75% {
-    transform: rotate(5deg);
-  }
-}
-
-@keyframes bounce-subtle {
-
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(-8px);
-  }
-}
-
-@keyframes glow-pulse {
-
-  0%,
-  100% {
-    filter: drop-shadow(0 0 2px currentColor);
-    opacity: 1;
-  }
-
-  50% {
-    filter: drop-shadow(0 0 8px currentColor);
-    opacity: 0.8;
-  }
-}
-
-@keyframes shake {
-
-  0%,
-  100% {
-    transform: translateX(0);
-  }
-
-  25% {
-    transform: translateX(-4px);
-  }
-
-  75% {
-    transform: translateX(4px);
-  }
-}
-
-@keyframes spin-slow {
-  from {
-    transform: rotate(0deg);
-  }
-
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes tilt-3d {
-
-  0%,
-  100% {
-    transform: perspective(400px) rotateY(0deg);
-  }
-
-  50% {
-    transform: perspective(400px) rotateY(10deg);
-  }
-}
-
-.animate-wiggle {
-  animation: wiggle 0.5s ease-in-out;
-}
-
-.animate-bounce-subtle {
-  animation: bounce-subtle 0.6s ease-in-out;
-}
-
-.animate-glow-pulse {
-  animation: glow-pulse 2s ease-in-out infinite;
-}
-
-.animate-shake {
-  animation: shake 0.5s ease-in-out;
-}
-
-.animate-spin-slow {
-  animation: spin-slow 3s linear infinite;
-}
-
-.animate-tilt-3d {
-  animation: tilt-3d 1s ease-in-out;
-}
-
-/* Specific override for badge in light mode - SOLID OPAQUE */
-html.light .bg-black {
-  background-color: #ffffff !important;
-  border-color: rgba(139, 92, 246, 0.3) !important;
-  box-shadow: 0 4px 12px rgba(139, 92, 246, 0.2) !important;
-  color: #000000 !important;
-}
-
-/* Light mode accent colors - bright and vivid */
-html.light .text-cyan-400 {
-  color: #22d3ee !important;
-}
-
-html.light .text-purple-400 {
-  color: #c084fc !important;
-}
-
-html.light .text-emerald-400 {
-  color: #34d399 !important;
-}
-
-html.light .text-yellow-400 {
-  color: #fbbf24 !important;
-}
-
-html.light .text-orange-400 {
-  color: #fb923c !important;
-}
-
-html.light .text-pink-400 {
-  color: #f472b6 !important;
-}
-
-html.light .text-green-400 {
-  color: #4ade80 !important;
-}
-
-html.light .text-blue-400 {
-  color: #60a5fa !important;
-}
-
-/* Light mode borders - cyan glow */
-html.light .border-white\/10,
-html.light .border-white\/20 {
-  border-color: rgba(139, 233, 253, 0.25) !important;
-}
-
-html.light .border-cyan-500 {
-  border-color: rgba(6, 182, 212, 0.4) !important;
-}
-
-html.light .border-purple-500 {
-  border-color: rgba(168, 85, 247, 0.4) !important;
-}
-
-html.light .border-emerald-500 {
-  border-color: rgba(16, 185, 129, 0.4) !important;
-}
-
-/* Light mode greeting tooltip text visibility */
-html.light .light\:text-gray-900 {
-  color: #111827 !important;
-}
-
-html.light .light\:text-gray-800 {
-  color: #1f2937 !important;
-}
-
-/* Quote box border fix for light mode - more visible */
-html.light .bg-white\/5 {
-  background-color: rgba(255, 255, 255, 0.5) !important;
-}
-
-html.light .border-white\/10 {
-  border-color: rgba(100, 100, 100, 0.2) !important;
-}
-
-/* Fix text visibility in light mode */
-html.light .text-gray-300 {
-  color: #374151 !important;
-  /* Much darker gray for better contrast */
-}
-
-html.light .text-gray-400 {
-  color: #1f2937 !important;
-  /* Dark gray for readability */
-}
-
-html.light .text-gray-500 {
-  color: #111827 !important;
-  /* Very dark gray */
-}
-
-html.light .text-cyan-400 {
-  color: #0891b2 !important;
-  /* Darker cyan for light mode */
-}
-
-html.light .text-purple-400 {
-  color: #7c3aed !important;
-  /* Darker purple */
-}
-
-html.light .text-emerald-400 {
-  color: #059669 !important;
-  /* Darker emerald */
-}
-
-/* Light Mode Glass Panels - Whiter/More Distinct */
-html.light .glass-panel {
-  background-color: rgba(255, 255, 255, 0.4) !important;
-  /* Whiter background */
-  backdrop-filter: blur(12px) !important;
-  border: 1px solid rgba(255, 255, 255, 0.6) !important;
-  /* Whiter border */
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03) !important;
-}
-
-html.light .bg-white\/5 {
-  background-color: rgba(255, 255, 255, 0.3) !important;
-}
-
-html.light .bg-white\/10 {
-  background-color: rgba(255, 255, 255, 0.4) !important;
-}
-
-/* Performance optimizations */
-.glass-panel {
-  will-change: transform;
-  transform: translateZ(0);
-}
-
-/* ============= DARK MODE STYLES ============= */
-@keyframes float {
-
-  0%,
-  100% {
-    transform: translateY(0px);
-  }
-
-  50% {
-    transform: translateY(-20px);
-  }
-}
-
-.animate-float {
-  animation: float 6s ease-in-out infinite;
-}
-
-.glass-panel {
-  background: rgba(10, 10, 26, 0.6);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.glass-dock {
-  background: rgba(10, 10, 26, 0.8);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-}
-
-.glass-btn {
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  transition: all 0.3s ease;
-}
-
-.glass-btn:hover {
-  background: rgba(255, 255, 255, 0.15);
-  border-color: rgba(255, 255, 255, 0.3);
+.btn-red:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  border-color: #b50808;
+  box-shadow: 0 8px 22px rgba(217, 11, 11, 0.35);
 }
 
-.text-gradient-6 {
-  background: linear-gradient(135deg,
-      rgb(6, 182, 212),
-      rgb(168, 85, 247),
-      rgb(251, 191, 36),
-      rgb(59, 130, 246),
-      rgb(168, 85, 247),
-      rgb(16, 185, 129));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+.btn-red:hover::before {
+  transform: scaleX(1);
+}
+
+.btn-red:active {
+  transform: translateY(0);
+}
+
+/* Secondary outlined button matching dark theme */
+.btn-outline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: rgba(23, 24, 27, 0.55);
+  color: #f5f5f5;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 3px;
+  padding: 0.75rem 1.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 250ms ease, border-color 250ms ease, box-shadow 250ms ease;
+}
+
+.btn-outline::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: #d90b0b;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 250ms ease;
+}
+
+.btn-outline:hover {
+  transform: translateY(-2px);
+  border-color: #d90b0b;
+  box-shadow: 0 8px 22px rgba(217, 11, 11, 0.28);
+}
+
+.btn-outline:hover::before {
+  transform: scaleX(1);
+}
+
+/* Dark bordered card with subtle hover lift & red border */
+.dark-card {
+  position: relative;
+  background-color: #1b1c20;
+  border: 1px solid #2a2c32;
+  border-radius: 3px;
+  transition: transform 250ms ease, border-color 250ms ease, box-shadow 250ms ease;
+}
+
+.dark-card:hover {
+  transform: translateY(-3px);
+  border-color: #d90b0b;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38);
+}
+
+/* Folded corner triangle on numbered capability cards (01, 02, 03) */
+.corner-fold {
+  position: relative;
+  overflow: hidden;
+}
+
+.corner-fold::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 0 28px 28px;
+  border-color: transparent transparent #2b2d34 transparent;
+  transition: border-color 250ms ease;
+}
+
+.corner-fold:hover::after {
+  border-color: transparent transparent rgba(217, 11, 11, 0.65) transparent;
+}
+
+/* Project tile subtle technical grid pattern (no stock photos) */
+.project-tile-bg {
+  background-color: #141519;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    radial-gradient(circle at 80% 25%, rgba(217, 11, 11, 0.2), transparent 60%);
+  background-size: 22px 22px, 22px 22px, 100% 100%;
+}
+
+/* Subtle section reveal animation (fade + slide, once) */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 550ms ease, transform 550ms ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Brand mark stylized matching Beyond vibe */
+.brand-wordmark {
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .btn-red,
+  .btn-red::before,
+  .btn-outline,
+  .btn-outline::before,
+  .dark-card,
+  .corner-fold::after,
+  .reveal {
+    transition: none !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .btn-red:hover,
+  .btn-outline:hover,
+  .dark-card:hover {
+    transform: none !important;
+  }
 }
