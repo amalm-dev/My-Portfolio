@@ -41,7 +41,7 @@ export function Contact({ profile }) {
               </h3>
               <a
                 href={`mailto:${profile.email}`}
-                className="mt-1.5 text-xs text-[#d0d3d9] underline decoration-[#d90b0b]/60 underline-offset-4 transition-colors hover:text-[#d90b0b] sm:text-sm"
+                className="mt-1.5 text-xs text-[#d0d3d9] underline decoration-[#d90b0b]/60 underline-offset-4 transition-colors hover:text-[#f04242] sm:text-sm"
               >
                 {profile.email}
               </a>
@@ -58,7 +58,7 @@ export function Contact({ profile }) {
                   href={profile.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#d0d3d9] underline decoration-[#d90b0b]/60 underline-offset-4 transition-colors hover:text-[#d90b0b]"
+                  className="text-[#d0d3d9] underline decoration-[#d90b0b]/60 underline-offset-4 transition-colors hover:text-[#f04242]"
                 >
                   GitHub
                 </a>
@@ -66,7 +66,7 @@ export function Contact({ profile }) {
                   href={profile.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#d0d3d9] underline decoration-[#d90b0b]/60 underline-offset-4 transition-colors hover:text-[#d90b0b]"
+                  className="text-[#d0d3d9] underline decoration-[#d90b0b]/60 underline-offset-4 transition-colors hover:text-[#f04242]"
                 >
                   LinkedIn
                 </a>

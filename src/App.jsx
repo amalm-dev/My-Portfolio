@@ -21,7 +21,6 @@ function App() {
           aboutSkillGroups={portfolioData.aboutSkillGroups}
           education={portfolioData.education}
           memberships={portfolioData.memberships}
-          capabilities={portfolioData.capabilities}
         />
         <Projects
           filters={portfolioData.projectFilters}

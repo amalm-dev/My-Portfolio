@@ -1,4 +1,3 @@
-import { CapabilityIcon } from './Icons';
 import { Reveal } from './Reveal';
 
 export function About({
@@ -6,7 +5,6 @@ export function About({
   aboutSkillGroups,
   education,
   memberships,
-  capabilities,
 }) {
   return (
     <section
@@ -50,14 +48,14 @@ export function About({
                 <dd>
                   <a
                     href={`mailto:${profile.email}`}
-                    className="text-[#a6aab2] transition-colors hover:text-[#d90b0b]"
+                    className="text-[#a6aab2] transition-colors hover:text-[#f04242]"
                   >
                     {profile.email}
                   </a>
                 </dd>
               </div>
               <div className="flex flex-col gap-0.5">
-                <dt className="font-semibold text-[#e5e7eb]">Looking for:</dt>
+                <dt className="font-semibold text-[#e5e7eb]">Availability:</dt>
                 <dd className="text-[#a6aab2]">{profile.lookingFor}</dd>
               </div>
             </dl>
@@ -145,9 +143,11 @@ export function About({
                     key={item.title}
                     className="border-l-2 border-[#2a2c32] pl-4 transition-colors duration-200 hover:border-[#d90b0b]"
                   >
-                    <p className="text-[11px] font-medium tracking-[0.06em] text-[#a6aab2]">
-                      {item.period}
-                    </p>
+                    {item.period && (
+                      <p className="text-[11px] font-medium tracking-[0.06em] text-[#a6aab2]">
+                        {item.period}
+                      </p>
+                    )}
                     <p className="mt-0.5 text-sm font-semibold text-[#d90b0b]">
                       {item.title}
                     </p>
@@ -159,31 +159,6 @@ export function About({
               </ul>
             </div>
           </Reveal>
-        </div>
-
-        {/* Three numbered capability cards (01, 02, 03) with folded bottom-right corner */}
-        <div className="mt-16 grid gap-6 md:grid-cols-3">
-          {capabilities.map((cap, idx) => (
-            <Reveal key={cap.number} delay={idx * 70}>
-              <article className="dark-card corner-fold flex h-full flex-col p-7">
-                <div className="flex items-start justify-between">
-                  <span className="text-4xl font-bold leading-none tracking-tight text-[#d90b0b]">
-                    {cap.number}
-                  </span>
-                  <CapabilityIcon
-                    name={cap.icon}
-                    className="h-9 w-9 text-[#5a5e69]"
-                  />
-                </div>
-                <h3 className="mt-6 text-base font-semibold text-white">
-                  {cap.title}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-[#a6aab2]">
-                  {cap.description}
-                </p>
-              </article>
-            </Reveal>
-          ))}
         </div>
       </div>
     </section>
