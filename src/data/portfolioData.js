@@ -100,15 +100,11 @@ export const portfolioData = {
       },
       {
         label: 'Design',
-        text: 'Transistor-level 4-neuron tile consisting of eight blocks: bias, OTA, current conveyor, comparator, spike generator, resistor-ladder threshold, replica bank, and LIF neuron.',
-      },
-      {
-        label: 'Idea',
-        text: 'The threshold is set from a replica read at the same bias as the array, so common conductance drift cancels in the firing time (t = 16 C G_rep / (G_ladder G_col)). A one-time 4-bit trim corrects random per-neuron offset.',
+        text: 'Transistor-level 4-neuron tile consisting of multiple blocks: bias, OTA, current conveyor, comparator, spike generator, resistor-ladder threshold, and LIF neuron.',
       },
       {
         label: 'Results (simulation)',
-        text: 'Spike interval within −1.8 / +1.7% over process, voltage and temperature. In Monte Carlo (30 dies, 120 neurons), 3σ first-spike error was 35.9% fixed threshold, 41.9% replica only, and 6.8% replica plus trim. With all conductances scaled ×0.8, mean error fell from +26.5% to +2.4%.',
+        text: 'Spike interval within −1.8 / +1.7% over process, voltage and temperature. In Monte Carlo (30 dies, 120 neurons), 3σ first-spike error was 35.9% fixed threshold, 41.9% for scheme B, and 6.8% for the final scheme. With all conductances scaled ×0.8, mean error fell from +26.5% to +2.4%.',
       },
       {
         label: 'Layout and verification',
@@ -123,8 +119,8 @@ export const portfolioData = {
       columnTitle: '3σ first-spike error',
       rows: [
         { scheme: 'Fixed threshold', value: '35.9 %' },
-        { scheme: 'Replica only', value: '41.9 %' },
-        { scheme: 'Replica + trim', value: '6.8 %', highlight: true },
+        { scheme: 'Scheme B', value: '41.9 %' },
+        { scheme: 'Final scheme', value: '6.8 %', highlight: true },
       ],
     },
   },
