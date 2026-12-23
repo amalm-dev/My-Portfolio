@@ -154,6 +154,11 @@ export function About({
                     <p className="mt-0.5 text-xs leading-relaxed text-[#a6aab2]">
                       {item.detail}
                     </p>
+                    {item.languages && (
+                      <p className="mt-1.5 text-xs leading-relaxed text-[#a6aab2]">
+                        {item.languages}
+                      </p>
+                    )}
                   </li>
                 ))}
               </ul>

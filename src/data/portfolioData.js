@@ -78,6 +78,7 @@ export const portfolioData = {
       title: 'IEEE Memberships',
       detail:
         'IEEE Student Member; IEEE Circuits and Systems Society; Link Representative, IEEE Kerala Section Student Branch (Jan 2026 – present).',
+      languages: 'Languages: English, Hindi, Malayalam',
     },
   ],
   projectFilters: ['Recent', 'Analog', 'Digital', 'Embedded', 'Software', 'All'],
@@ -87,11 +88,11 @@ export const portfolioData = {
     recent: true,
     sortDate: '2026-12',
     repoUrl: '',
-    title: 'Variability-Tolerant Analog Spiking-Neuron Tile in SkyWater 130 nm',
-    context: 'M.Tech thesis under supervision of Prof. Alex James',
+    title: 'Variability-tolerant analog spiking neuron tile in SkyWater 130 nm technology',
+    context: 'M.Tech thesis project',
     summary:
-      'Designed a 4-neuron analog spiking tile in SkyWater 130 nm to keep first-spike time stable under memristor conductance variation, cutting 3σ first-spike error from 35.9% to 6.8% in Monte Carlo simulation.',
-    year: 'Sep – Dec 2026',
+      'Designed a 4-neuron spiking tile in SkyWater 130 nm to stabilize first-spike time under memristor conductance variation. A compensation scheme with a one-time 4-bit trim cut the 3-sigma first-spike error from 35.9% to 6.8% in Monte Carlo with 30 dies and 120 neurons.',
+    year: 'Sept – Dec 2026',
     tools: ['Xschem', 'ngspice', 'Magic', 'Netgen', 'KLayout', 'Python'],
     details: [
       {
@@ -132,10 +133,10 @@ export const portfolioData = {
       sortDate: '2026-12',
       repoUrl: '',
       icon: 'chip',
-      title: 'Open-Source RTL-to-GDSII Flow (OpenLane, Sky130)',
-      period: 'Sep 2025 – Present',
+      title: 'Open-Source RTL-to-GDSII Flow with OpenLane and Sky130',
+      period: 'Sept 2025 – Present',
       description:
-        'Performed the reference digital design flow on example circuits to learn synthesis, floorplanning, placement, routing, and timing analysis.',
+        'Ran the reference digital flow on example designs to learn synthesis, floorplanning, placement, routing and timing analysis.',
       tools: ['OpenLane in Docker', 'Yosys', 'OpenROAD', 'OpenSTA'],
       details: [
         {
@@ -181,7 +182,7 @@ export const portfolioData = {
       title: 'Analog CMOS Design Laboratory',
       period: 'Jan 2026',
       description:
-        'Designed transistor-level circuits and performed DC, transient and AC analyses, along with circuit layouts using Magic.',
+        'Designed transistor-level circuits with DC, transient and AC analyses, and drew layouts in Magic.',
       tools: ['Xschem', 'ngspice', 'Magic', 'Sky130'],
       details: [
         {
@@ -225,9 +226,9 @@ export const portfolioData = {
       repoUrl: '',
       icon: 'signal',
       title: 'Accident Detection and Alerting System',
-      period: '2023 – 2024',
+      period: '2023 – 24',
       description:
-        'Designed an accident detection and alerting system using an accelerometer that sent SMS alerts with GPS coordinates.',
+        'Detected impact with an accelerometer and sent an SMS alert with GPS coordinates.',
       tools: ['Arduino UNO', 'MPU6050', 'Neo-6M GPS', 'GSM800L', 'Embedded C'],
       details: [
         {
